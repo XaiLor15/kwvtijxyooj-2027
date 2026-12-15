@@ -5,6 +5,7 @@ import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
   Calendar,
+  TreePine,
   LayoutDashboard,
   Menu,
   Moon,
@@ -332,7 +333,7 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   );
 }
 
-function SessionControl() {
+function SessionControl({ onDark = false }: { onDark?: boolean }) {
   const { session, logout } = useAuth();
   if (session.role === "guest") {
     return (
@@ -341,7 +342,13 @@ function SessionControl() {
           ຜູ້ຢ້ຽມຊົມ
         </Badge>
         <Link to="/login">
-          <Button size="sm" variant="default" className="h-9 gap-1.5">
+          <Button
+            size="sm"
+            variant="default"
+            className={
+              onDark ? "h-9 gap-1.5 bg-white text-primary hover:bg-white/90" : "h-9 gap-1.5"
+            }
+          >
             <LogIn className="h-4 w-4" />
             <span className="hidden md:inline">ເຂົ້າລະບົບສະມາຊິກ</span>
           </Button>
@@ -352,7 +359,12 @@ function SessionControl() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="icon" className="h-9 w-9" aria-label="user">
+        <Button
+          variant="ghost"
+          size="icon"
+          className={onDark ? "h-9 w-9 text-white hover:bg-white/15 hover:text-white" : "h-9 w-9"}
+          aria-label="user"
+        >
           <User className="h-[18px] w-[18px]" strokeWidth={1.85} />
         </Button>
       </DropdownMenuTrigger>
@@ -399,6 +411,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  // Static build: the shell was pre-rendered at "/", so match "/" until start-up.
+  const routerPath = useRouterState({ select: (s) => s.location.pathname });
+  const [started, setStarted] = useState(!__STATIC_SPA__);
+  useEffect(() => setStarted(true), []);
+  const path = started ? routerPath : "/";
+
+  if (path === "/" || path === "/dashboard") {
+    return (
+      <SidebarProvider>
+        <div className="relative w-full bg-background">
+          <HomeTopNav onOpenSearch={() => setSearchOpen(true)} />
+          <main id="main-content">{children}</main>
+          <AppFooter />
+        </div>
+        <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
+      </SidebarProvider>
+    );
+  }
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -411,6 +442,77 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </SidebarInset>
       <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </SidebarProvider>
+  );
+}
+
+// Homepage navigation: white text laid over the hero photo (see routes/dashboard.tsx).
+const homeNavLinks = [
+  { title: "ໜ້າຫຼັກ", to: "/dashboard" },
+  { title: "ສະມາຊິກ", to: "/members" },
+  { title: "ຄະນະນຳ", to: "/leadership" },
+  { title: "ຜູ້ອາວຸໂສ", to: "/elders" },
+  { title: "ກິດຈະກຳ", to: "/activities" },
+  { title: "ຂ່າວສານ", to: "/news" },
+  { title: "ການເງິນ", to: "/finance" },
+  { title: "ກອງທຶນ", to: "/fund-contributors" },
+] as const;
+
+function HomeTopNav({ onOpenSearch }: { onOpenSearch: () => void }) {
+  const { theme, toggle } = useTheme();
+  return (
+    <header className="absolute inset-x-0 top-0 z-30 border-b border-white/25 text-white print:hidden">
+      <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4 md:px-8">
+        <Link to="/dashboard" className="flex min-w-0 items-center gap-3">
+          <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white">
+            <TreePine className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-lg font-bold">Kwv Tij Hmoob Xyooj</span>
+            <span className="block text-xs text-white/85">ລະບົບຄຸ້ມຄອງຕະກູນ</span>
+          </span>
+        </Link>
+        <div className="ml-auto flex items-center gap-1">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={onOpenSearch}
+            aria-label="ຄົ້ນຫາ"
+            className="h-9 w-9 text-white hover:bg-white/15 hover:text-white"
+          >
+            <Search className="h-[18px] w-[18px]" />
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={toggle}
+            aria-label="theme"
+            className="h-9 w-9 text-white hover:bg-white/15 hover:text-white"
+          >
+            {theme === "dark" ? (
+              <Sun className="h-[18px] w-[18px]" />
+            ) : (
+              <Moon className="h-[18px] w-[18px]" />
+            )}
+          </Button>
+          <SessionControl onDark />
+        </div>
+        <nav
+          aria-label="ເມນູຫຼັກ"
+          className="-mx-1 flex w-full gap-1 overflow-x-auto text-[15px] lg:justify-end"
+        >
+          {homeNavLinks.map((l) => (
+            <Link
+              key={l.to}
+              to={l.to}
+              className="shrink-0 rounded px-2.5 py-1.5 font-medium text-white/90 hover:bg-white/15 hover:text-white"
+              activeProps={{ className: "bg-white/15 text-white" }}
+            >
+              {l.title}
+            </Link>
+          ))}
+        </nav>
+      </div>
+    </header>
   );
 }
 
