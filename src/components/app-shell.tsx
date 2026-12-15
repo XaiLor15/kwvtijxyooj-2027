@@ -4,18 +4,16 @@ import { useNews } from "@/lib/news-store";
 import { useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
+  ChevronRight,
   Calendar,
   TreePine,
   LayoutDashboard,
-  Menu,
   Moon,
   Search,
   Sun,
   Users,
   Wallet,
 } from "lucide-react";
-import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarInset, SidebarProvider, useSidebar } from "@/components/ui/sidebar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth, usePermissions } from "@/lib/permissions";
@@ -41,7 +39,6 @@ import { useMembers } from "@/lib/members-data";
 import { useEvents } from "@/lib/events-store";
 import { useTransactions } from "@/lib/treasury-store";
 import { buildNotifications } from "@/lib/notifications";
-import { BackToHomeButton } from "@/components/enterprise/back-to-home-button";
 
 // ---------- Theme toggle (persisted) ----------
 function useTheme() {
@@ -194,22 +191,6 @@ function GlobalSearch({
   );
 }
 
-// ---------- Hamburger trigger ----------
-function HamburgerTrigger() {
-  const { toggleSidebar } = useSidebar();
-  return (
-    <Button
-      variant="ghost"
-      size="icon"
-      onClick={toggleSidebar}
-      aria-label="ເປີດເມນູ"
-      className="h-9 w-9 text-muted-foreground hover:text-foreground"
-    >
-      <Menu className="h-5 w-5" strokeWidth={2} />
-    </Button>
-  );
-}
-
 // ---------- Notifications (computed from live data) ----------
 function useNotifications() {
   const members = useMembers();
@@ -222,114 +203,47 @@ function useNotifications() {
   );
 }
 
-// ---------- Header ----------
-function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
-  const { theme, toggle } = useTheme();
-  const routerPath = useRouterState({ select: (s) => s.location.pathname });
-  // Static build: the shell was pre-rendered at "/", so the first render must
-  // match "/" and the real page title follows right after start-up.
-  const [started, setStarted] = useState(!__STATIC_SPA__);
-  useEffect(() => setStarted(true), []);
-  const path = started ? routerPath : "/";
-  const titleMap: Record<string, string> = {
-    "/dashboard": "ໜ້າຫຼັກ",
-    "/members": "ສະມາຊິກ",
-    "/leadership": "ຄະນະນຳ",
-    "/elders": "ຜູ້ອາວຸໂສ",
-    "/activities": "ກິດຈະກຳ",
-    "/news": "ຂ່າວສານ",
-    "/finance": "ການເງິນ",
-    "/fund-contributors": "ຜູ້ເຂົ້າຮ່ວມກອງທຶນ",
-    "/donation-tracking": "ຕິດຕາມການບໍລິຈາກ",
-    "/admin": "ຈັດການຜູ້ໃຊ້",
-  };
-  const title = titleMap[path] ?? "Kwv Tij Hmoob Xyooj";
-  const isHome = path === "/dashboard" || path === "/" || path === "/login";
-
+// ---------- Notifications bell ----------
+function NotificationsMenu() {
   const notifications = useNotifications();
   const navigate = useNavigate();
-
   return (
-    <header className="print:hidden sticky top-0 z-40 grid h-14 grid-cols-[auto_1fr_auto] items-center gap-2 border-b border-border/70 bg-background/85 px-3 backdrop-blur-md md:gap-3 md:px-6">
-      {/* Hamburger / sidebar trigger */}
-      <HamburgerTrigger />
-
-      {/* Page title */}
-      <div className="flex min-w-0 items-center gap-2">
-        <div className="min-w-0">
-          <h1 className="truncate text-[15px] font-semibold tracking-tight">{title}</h1>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-1 justify-self-end">
-        <button
-          onClick={onOpenSearch}
-          className="inline-flex h-9 w-9 items-center justify-center gap-2 rounded-md border border-border bg-muted/50 px-0 text-xs text-muted-foreground transition hover:border-border hover:bg-muted hover:text-foreground md:w-auto md:min-w-[260px] md:px-3"
-        >
-          <Search className="h-4 w-4 md:h-3.5 md:w-3.5" />
-          <span className="hidden md:inline">ຄົ້ນຫາ...</span>
-          <kbd className="ml-auto hidden rounded border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] font-medium text-muted-foreground md:inline">
-            ⌘K
-          </kbd>
-        </button>
-
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="relative h-9 w-9 text-muted-foreground hover:text-foreground"
-              aria-label={`ການແຈ້ງເຕືອນ (${notifications.length})`}
-            >
-              <Bell className="h-[18px] w-[18px]" strokeWidth={1.85} />
-              {notifications.length > 0 && (
-                <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-destructive ring-2 ring-background" />
-              )}
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-72">
-            <DropdownMenuLabel>ການແຈ້ງເຕືອນ (7 ມື້)</DropdownMenuLabel>
-            <DropdownMenuSeparator />
-            {notifications.length === 0 && (
-              <div className="px-2 py-4 text-center text-xs text-muted-foreground">
-                ບໍ່ມີການແຈ້ງເຕືອນ
-              </div>
-            )}
-            {notifications.map((n) => (
-              <DropdownMenuItem
-                key={n.key}
-                className="flex-col items-start gap-0.5"
-                onSelect={() =>
-                  navigate({ to: n.to, search: n.search } as unknown as Parameters<
-                    typeof navigate
-                  >[0])
-                }
-              >
-                <span className="text-sm font-medium">
-                  {n.icon} {n.title}
-                </span>
-                <span className="text-xs text-muted-foreground">{n.detail}</span>
-              </DropdownMenuItem>
-            ))}
-          </DropdownMenuContent>
-        </DropdownMenu>
-
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
         <Button
           variant="ghost"
           size="icon"
-          className="h-9 w-9 text-muted-foreground hover:text-foreground"
-          onClick={toggle}
-          aria-label="theme"
+          className="relative h-9 w-9 text-white hover:bg-white/15 hover:text-white"
+          aria-label={`ການແຈ້ງເຕືອນ (${notifications.length})`}
         >
-          {theme === "dark" ? (
-            <Sun className="h-[18px] w-[18px]" strokeWidth={1.85} />
-          ) : (
-            <Moon className="h-[18px] w-[18px]" strokeWidth={1.85} />
+          <Bell className="h-[18px] w-[18px]" />
+          {notifications.length > 0 && (
+            <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-destructive ring-2 ring-white" />
           )}
         </Button>
-        <SessionControl />
-      </div>
-    </header>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-72">
+        <DropdownMenuLabel>ການແຈ້ງເຕືອນ (7 ມື້)</DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {notifications.length === 0 && (
+          <div className="px-2 py-4 text-center text-xs text-muted-foreground">ບໍ່ມີການແຈ້ງເຕືອນ</div>
+        )}
+        {notifications.map((n) => (
+          <DropdownMenuItem
+            key={n.key}
+            className="flex-col items-start gap-0.5"
+            onSelect={() =>
+              navigate({ to: n.to, search: n.search } as unknown as Parameters<typeof navigate>[0])
+            }
+          >
+            <span className="text-sm font-medium">
+              {n.icon} {n.title}
+            </span>
+            <span className="text-xs text-muted-foreground">{n.detail}</span>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -417,36 +331,59 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useEffect(() => setStarted(true), []);
   const path = started ? routerPath : "/";
 
-  if (path === "/" || path === "/dashboard") {
-    return (
-      <SidebarProvider>
-        <div className="relative w-full bg-background">
-          <HomeTopNav onOpenSearch={() => setSearchOpen(true)} />
-          <main id="main-content">{children}</main>
-          <AppFooter />
-        </div>
-        <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
-      </SidebarProvider>
-    );
-  }
+  const isHome = path === "/" || path === "/dashboard";
+  const banner = pageBanners[path];
 
   return (
-    <SidebarProvider>
-      <AppSidebar />
-      <SidebarInset className="bg-background">
-        <Header onOpenSearch={() => setSearchOpen(true)} />
-        <main id="main-content" className="flex-1 pb-8">
-          {children}
-        </main>
-        <AppFooter />
-      </SidebarInset>
+    <div className="relative w-full bg-background">
+      <TopNav overlay={isHome} onOpenSearch={() => setSearchOpen(true)} />
+      {!isHome && banner && <PageBanner {...banner} />}
+      <main id="main-content" className={isHome ? undefined : "pb-8"}>
+        {children}
+      </main>
+      <AppFooter />
       <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
-    </SidebarProvider>
+    </div>
   );
 }
 
-// Homepage navigation: white text laid over the hero photo (see routes/dashboard.tsx).
-const homeNavLinks = [
+// Title band under the nav on every sub-page; it holds the page's <h1>.
+const pageBanners: Record<string, { title: string; sub: string }> = {
+  "/members": { title: "ສະມາຊິກຕະກູນ", sub: "Clan Members" },
+  "/leadership": { title: "ຄະນະນຳ", sub: "Clan Leadership" },
+  "/elders": { title: "ຜູ້ອາວຸໂສ", sub: "Clan Elders" },
+  "/activities": { title: "ກິດຈະກຳຕະກູນ", sub: "Clan Activities" },
+  "/news": { title: "ຂ່າວ ແລະ ປະກາດຕະກູນ", sub: "Clan News" },
+  "/finance": { title: "ຄັງເງິນຕະກູນ", sub: "Clan Finance" },
+  "/fund-contributors": { title: "ຜູ້ເຂົ້າຮ່ວມກອງທຶນ", sub: "Fund Contributors" },
+  "/donation-tracking": { title: "ຕິດຕາມການບໍລິຈາກ", sub: "Donation Tracking" },
+  "/admin": { title: "ຈັດການຜູ້ໃຊ້", sub: "User Management" },
+  "/login": { title: "ເຂົ້າລະບົບສະມາຊິກ", sub: "Member Login" },
+};
+
+function PageBanner({ title, sub }: { title: string; sub: string }) {
+  return (
+    <section className="bg-gradient-to-b from-[#0a2f5c] to-primary text-white print:hidden">
+      <div className="mx-auto max-w-7xl px-4 py-10 md:px-8 md:py-12">
+        <nav aria-label="breadcrumb" className="flex items-center gap-1 text-xs text-white/80">
+          <Link to="/dashboard" className="hover:text-white hover:underline">
+            ໜ້າຫຼັກ
+          </Link>
+          <ChevronRight className="h-3 w-3" aria-hidden="true" />
+          <span aria-current="page">{title}</span>
+        </nav>
+        <h1 className="mt-3 text-3xl font-bold tracking-tight md:text-4xl">{title}</h1>
+        <div className="mt-2 flex items-center gap-3 text-sm text-white/80">
+          <span className="h-px w-8 bg-white/60" aria-hidden="true" />
+          {sub}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+// Site navigation. On the homepage it lies over the hero photo (see routes/dashboard.tsx).
+const navLinks = [
   { title: "ໜ້າຫຼັກ", to: "/dashboard" },
   { title: "ສະມາຊິກ", to: "/members" },
   { title: "ຄະນະນຳ", to: "/leadership" },
@@ -455,12 +392,19 @@ const homeNavLinks = [
   { title: "ຂ່າວສານ", to: "/news" },
   { title: "ການເງິນ", to: "/finance" },
   { title: "ກອງທຶນ", to: "/fund-contributors" },
+  { title: "ບໍລິຈາກ", to: "/donation-tracking" },
 ] as const;
 
-function HomeTopNav({ onOpenSearch }: { onOpenSearch: () => void }) {
+function TopNav({ overlay, onOpenSearch }: { overlay: boolean; onOpenSearch: () => void }) {
   const { theme, toggle } = useTheme();
   return (
-    <header className="absolute inset-x-0 top-0 z-30 border-b border-white/25 text-white print:hidden">
+    <header
+      className={
+        overlay
+          ? "absolute inset-x-0 top-0 z-30 border-b border-white/25 text-white print:hidden"
+          : "relative z-30 border-b border-white/15 bg-[#0a2f5c] text-white print:hidden"
+      }
+    >
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-4 md:px-8">
         <Link to="/dashboard" className="flex min-w-0 items-center gap-3">
           <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-white">
@@ -481,6 +425,7 @@ function HomeTopNav({ onOpenSearch }: { onOpenSearch: () => void }) {
           >
             <Search className="h-[18px] w-[18px]" />
           </Button>
+          <NotificationsMenu />
           <Button
             variant="ghost"
             size="icon"
@@ -500,7 +445,7 @@ function HomeTopNav({ onOpenSearch }: { onOpenSearch: () => void }) {
           aria-label="ເມນູຫຼັກ"
           className="-mx-1 flex w-full gap-1 overflow-x-auto text-[15px] lg:justify-end"
         >
-          {homeNavLinks.map((l) => (
+          {navLinks.map((l) => (
             <Link
               key={l.to}
               to={l.to}

@@ -58,7 +58,7 @@ function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-[calc(100vh-56px)] items-center justify-center p-4">
+    <div className="flex items-center justify-center px-4 py-12">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-primary/10 text-primary mb-2">

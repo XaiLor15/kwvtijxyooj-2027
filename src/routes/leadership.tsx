@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { SearchInput } from "@/components/search-input";
 import { matchesSearchTokens, memberCodes } from "@/lib/search";
 import { PortalHeading } from "@/components/portal/portal-section";
-import { BackToHomeButton } from "@/components/enterprise/back-to-home-button";
 import { ConfirmDialog } from "@/components/enterprise/confirm-dialog";
 import { AddLeaderModal } from "@/components/leadership/add-leader-modal";
 import { DetailPanel } from "@/components/leadership/detail-panel";
@@ -141,15 +140,9 @@ function LeadershipPage() {
       `}</style>
 
       <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
-        {/* Back button */}
-        <BackToHomeButton />
-
         {/* Page Header */}
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-              ຄະນະນຳ
-            </h1>
             <p className="text-sm text-muted-foreground mt-1">ຂໍ້ມູນຄະນະນຳ ແລະ ຜູ້ບໍລິຫານຕະກູນ</p>
           </div>
           <div className="flex gap-2 flex-wrap">

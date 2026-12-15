@@ -14,7 +14,6 @@ import {
   Download,
   Printer,
   Search,
-  TrendingUp,
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -338,8 +337,6 @@ function DonationTrackingPage() {
 
   const header = (
     <PageHeader
-      icon={<TrendingUp className="h-5 w-5" />}
-      title="ຕິດຕາມການບໍລິຈາກ"
       description="ໃຜຈ່າຍແລ້ວ, ຈ່າຍບາງສ່ວນ ຫຼື ຍັງຄ້າງ ໃນແຕ່ລະກິດຈະກຳຂອງກອງທຶນ"
       actions={
         canRead ? (

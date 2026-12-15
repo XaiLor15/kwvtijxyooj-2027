@@ -501,8 +501,6 @@ function FundContributorsPage() {
   return (
     <PageContainer className="space-y-4">
       <PageHeader
-        icon={<HandCoins className="h-5 w-5" />}
-        title="ຜູ້ເຂົ້າຮ່ວມກອງທຶນ"
         description="ລາຍຊື່ຜູ້ເຂົ້າຮ່ວມກອງທຶນຕະກູນ ພ້ອມຍອດທີ່ຈ່າຍແລ້ວ ແລະ ຍັງຂາດ"
         actions={
           <>

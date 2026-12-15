@@ -519,10 +519,6 @@ function NewsPage() {
       {/* ── Page Title ── */}
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight flex items-center gap-2">
-            <Newspaper className="h-7 w-7 text-primary" />
-            ຂ່າວ ແລະ ປະກາດຕະກູນ
-          </h1>
           <p className="text-muted-foreground text-sm mt-1">
             ຕິດຕາມຂ່າວສານ, ປະກາດ, ການເຄື່ອນໄຫວ ແລະ ຂໍ້ມູນສຳຄັນຂອງຕະກູນ
           </p>

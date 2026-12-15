@@ -583,9 +583,6 @@ function FinancePage() {
     return (
       <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-            ຄັງເງິນຕະກູນ
-          </h1>
           <p className="mt-1 text-sm text-muted-foreground">ລາຍຮັບ, ລາຍຈ່າຍ ແລະ ການເງິນຂອງກິດຈະກຳ</p>
         </div>
         <FinanceUnavailable state={finState} />
@@ -598,9 +595,6 @@ function FinancePage() {
       {/* Page header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-            ຄັງເງິນຕະກູນ
-          </h1>
           <p className="mt-1 text-sm text-muted-foreground">
             ຈັດການລາຍຮັບ, ລາຍຈ່າຍ, ເງິນຊ່ວຍເຫຼືອ ແລະ ການເງິນຂອງກິດຈະກຳ
           </p>

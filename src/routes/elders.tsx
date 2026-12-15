@@ -16,7 +16,6 @@ import {
   rankElder,
 } from "@/components/elders/shared";
 import { StatCard } from "@/components/elders/stat-card";
-import { BackToHomeButton } from "@/components/enterprise/back-to-home-button";
 import { ConfirmDialog } from "@/components/enterprise/confirm-dialog";
 import { PersonAvatar } from "@/components/person-avatar";
 import { familyCounts } from "@/lib/lineage";
@@ -163,15 +162,9 @@ function EldersPage() {
   return (
     <div className="min-h-screen bg-background">
       <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
-        {/* Back button */}
-        <BackToHomeButton />
-
         {/* Page Header */}
         <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-              ຜູ້ອາວຸໂສ
-            </h1>
             <p className="text-sm text-muted-foreground mt-1">ຜູ້ໃຫຍ່ ແລະ ຜູ້ມີບົດບາດສຳຄັນໃນຕະກູນ</p>
           </div>
           <div className="flex flex-wrap gap-2">

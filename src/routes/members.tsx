@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { memberCodes, searchList } from "@/lib/search";
-import { BackToHomeButton } from "@/components/enterprise/back-to-home-button";
 import { EmptyState, MemberAvatar } from "@/components/members/badges";
 import { DetailSheet } from "@/components/members/detail-sheet";
 import { AddMemberModal, EditMemberModal } from "@/components/members/member-forms";
@@ -177,15 +176,9 @@ function MembersPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-6 p-4 md:p-6 lg:p-8">
-      {/* Back button */}
-      <BackToHomeButton />
-
       {/* Page Header */}
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-2xl md:text-3xl font-bold tracking-tight text-foreground">
-            ສະມາຊິກຕະກູນ
-          </h1>
           <p className="text-sm text-muted-foreground mt-1">ຄົ້ນຫາ, ຈັດການ ແລະ ເບິ່ງສາຍຕະກູນຂອງສະມາຊິກ</p>
         </div>
         <div className="flex gap-2 flex-wrap">
