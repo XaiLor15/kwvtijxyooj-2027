@@ -335,10 +335,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const banner = pageBanners[path];
 
   return (
-    <div className="relative w-full bg-background">
+    <div className="relative flex min-h-screen w-full flex-col bg-background">
       <TopNav overlay={isHome} onOpenSearch={() => setSearchOpen(true)} />
       {!isHome && banner && <PageBanner {...banner} />}
-      <main id="main-content" className={isHome ? undefined : "pb-8"}>
+      <main id="main-content" className={isHome ? "flex-1" : "flex-1 pb-8"}>
         {children}
       </main>
       <AppFooter />
