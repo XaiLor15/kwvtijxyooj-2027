@@ -657,8 +657,8 @@ function DashboardPage() {
   const femaleCount = MEMBERS.filter((m) => m.gender === "F").length;
   const otherCount = totalMembers - maleCount - femaleCount;
   const genderData = [
-    { label: "ຊາຍ", value: maleCount, color: "#1e3a5f" },
-    { label: "ຍິງ", value: femaleCount, color: "#8b5cf6" },
+    { label: "ຊາຍ", value: maleCount, color: "#0B57A8" },
+    { label: "ຍິງ", value: femaleCount, color: "#7FB2E5" },
     ...(otherCount > 0 ? [{ label: "ອື່ນໆ", value: otherCount, color: "#f59e0b" }] : []),
   ];
 

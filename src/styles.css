@@ -63,16 +63,16 @@
   --shadow-xl: var(--elevation-xl);
 }
 
-/* Clan management — Navy Trust palette (refined for professional dashboard feel) */
+/* Clan management — formal blue palette (primary #0B57A8) */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(0.985 0.004 250);
+  --radius: 0.5rem;
+  --background: oklch(0.973 0.007 250);
   --foreground: oklch(0.21 0.04 260);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.21 0.04 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.21 0.04 260);
-  --primary: oklch(0.45 0.15 258);
+  --primary: oklch(0.47 0.15 255);
   --primary-foreground: oklch(0.99 0.003 250);
   --secondary: oklch(0.965 0.008 250);
   --secondary-foreground: oklch(0.28 0.05 260);
@@ -82,21 +82,22 @@
   --accent-foreground: oklch(0.28 0.05 260);
   --destructive: oklch(0.58 0.2 27);
   --destructive-foreground: oklch(0.99 0.003 250);
-  --border: oklch(0.925 0.008 250);
-  --input: oklch(0.93 0.008 250);
+  --border: oklch(0.91 0.015 250);
+  --input: oklch(0.91 0.015 250);
   --ring: oklch(0.55 0.1 255);
-  --chart-1: oklch(0.42 0.13 260);
-  --chart-2: oklch(0.62 0.12 220);
+  --chart-1: oklch(0.47 0.15 255);
+  --chart-2: oklch(0.75 0.09 250);
   --chart-3: oklch(0.7 0.09 200);
   --chart-4: oklch(0.65 0.15 50);
   --chart-5: oklch(0.58 0.13 320);
-  --sidebar: oklch(1 0 0);
-  --sidebar-foreground: oklch(0.3 0.03 260);
-  --sidebar-primary: oklch(0.4 0.11 258);
-  --sidebar-primary-foreground: oklch(0.99 0.003 250);
-  --sidebar-accent: oklch(0.965 0.012 250);
-  --sidebar-accent-foreground: oklch(0.21 0.04 260);
-  --sidebar-border: oklch(0.93 0.008 250);
+  /* Sidebar is a solid blue panel (light mode) */
+  --sidebar: oklch(0.47 0.15 255);
+  --sidebar-foreground: oklch(0.94 0.02 250);
+  --sidebar-primary: oklch(1 0 0);
+  --sidebar-primary-foreground: oklch(0.47 0.15 255);
+  --sidebar-accent: oklch(1 0 0 / 14%);
+  --sidebar-accent-foreground: oklch(1 0 0);
+  --sidebar-border: oklch(1 0 0 / 14%);
   --sidebar-ring: oklch(0.55 0.1 255);
 
   /* Semantic status colors (light) */
@@ -109,7 +110,7 @@
   --info: oklch(0.58 0.13 240);
   --info-foreground: oklch(0.99 0.003 250);
   --info-subtle: oklch(0.95 0.03 240);
-  --primary-subtle: oklch(0.95 0.02 258);
+  --primary-subtle: oklch(0.95 0.025 255);
   --destructive-subtle: oklch(0.96 0.04 27);
 
   /* Elevation scale (light) */
@@ -280,11 +281,6 @@
 /* Permission-based visibility is handled in React (usePermissions) and enforced
  * by the database (RLS). The old CSS rules that hid buttons by icon for guests
  * were removed: they also hid allowed actions (e.g. Export) and masked bugs. */
-
-/* Portal section tab: slanted right edge (see components/portal/portal-section.tsx). */
-.portal-tab {
-  clip-path: polygon(0 0, 100% 0, calc(100% - 1.5rem) 100%, 0 100%);
-}
 
 /* iOS Safari zooms the page in when a text field smaller than 16px gets focus,
    and does not zoom back out. Keep form fields at 16px on touch screens. */

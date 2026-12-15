@@ -19,7 +19,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { useAuth, usePermissions } from "@/lib/permissions";
 import { Link } from "@tanstack/react-router";
-import { LogIn, LogOut, ShieldCheck, User } from "lucide-react";
+import { LogIn, LogOut, Mail, MapPin, Phone, ShieldCheck, User } from "lucide-react";
 import {
   CommandDialog,
   CommandGroup,
@@ -407,8 +407,80 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <main id="main-content" className="flex-1 pb-8">
           {children}
         </main>
+        <AppFooter />
       </SidebarInset>
       <GlobalSearch open={searchOpen} onOpenChange={setSearchOpen} />
     </SidebarProvider>
+  );
+}
+
+// Site footer: contact details and the same page groups as the sidebar.
+// shortcut: contact lines are placeholders; move them to settings/env when the clan has real ones.
+const footerLinks = [
+  {
+    label: "ຕະກູນ",
+    items: [
+      { title: "ສະມາຊິກ", to: "/members" },
+      { title: "ຄະນະນຳ", to: "/leadership" },
+      { title: "ຜູ້ອາວຸໂສ", to: "/elders" },
+    ],
+  },
+  {
+    label: "ກິດຈະກຳ",
+    items: [
+      { title: "ກິດຈະກຳ", to: "/activities" },
+      { title: "ຂ່າວສານ", to: "/news" },
+    ],
+  },
+  {
+    label: "ຄັງເງິນ ແລະ ກອງທຶນ",
+    items: [
+      { title: "ການເງິນ", to: "/finance" },
+      { title: "ຜູ້ເຂົ້າຮ່ວມກອງທຶນ", to: "/fund-contributors" },
+      { title: "ຕິດຕາມການບໍລິຈາກ", to: "/donation-tracking" },
+    ],
+  },
+] as const;
+
+function AppFooter() {
+  return (
+    <footer className="bg-primary text-primary-foreground print:hidden">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 py-10 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
+        <div className="space-y-3 text-sm">
+          <div>
+            <div className="text-base font-bold">Kwv Tij Hmoob Xyooj</div>
+            <div className="text-primary-foreground/85">ລະບົບຄຸ້ມຄອງຕະກູນ</div>
+          </div>
+          <p className="flex items-center gap-2">
+            <Phone className="h-4 w-4 shrink-0" aria-hidden="true" /> [ເບີໂທ]
+          </p>
+          <p className="flex items-center gap-2">
+            <Mail className="h-4 w-4 shrink-0" aria-hidden="true" /> [ອີເມວ]
+          </p>
+          <p className="flex items-center gap-2">
+            <MapPin className="h-4 w-4 shrink-0" aria-hidden="true" /> [ທີ່ຢູ່ຂອງຕະກູນ]
+          </p>
+        </div>
+        <nav aria-label="ລິ້ງທ້າຍໜ້າ" className="grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
+          {footerLinks.map((g) => (
+            <div key={g.label} className="space-y-2.5">
+              <div className="font-bold">{g.label}</div>
+              {g.items.map((i) => (
+                <Link
+                  key={i.to}
+                  to={i.to}
+                  className="block text-primary-foreground/90 hover:text-primary-foreground hover:underline"
+                >
+                  {i.title}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </nav>
+      </div>
+      <div className="bg-black/15 px-6 py-4 text-xs text-primary-foreground/90 sm:px-8">
+        © {new Date().getFullYear()} Kwv Tij Hmoob Xyooj · ລະບົບຄຸ້ມຄອງຕະກູນ
+      </div>
+    </footer>
   );
 }

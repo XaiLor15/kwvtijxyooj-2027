@@ -76,7 +76,7 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r border-sidebar-border print:hidden">
       <SidebarHeader className="border-b border-sidebar-border/70 px-2 py-3">
         <div className="flex items-center gap-2.5 px-1.5">
-          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground">
+          <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
             <TreePine className="h-[18px] w-[18px]" strokeWidth={2} />
           </div>
           {!collapsed && (
@@ -84,7 +84,7 @@ export function AppSidebar() {
               <div className="truncate text-[13px] font-semibold tracking-tight">
                 Kwv Tij Hmoob Xyooj
               </div>
-              <div className="truncate text-[11px] text-muted-foreground">ລະບົບຄຸ້ມຄອງຕະກູນ</div>
+              <div className="truncate text-[11px] text-sidebar-foreground">ລະບົບຄຸ້ມຄອງຕະກູນ</div>
             </div>
           )}
         </div>
@@ -92,7 +92,7 @@ export function AppSidebar() {
       <SidebarContent className="gap-1 px-2 py-3">
         {groups.map((g) => (
           <SidebarGroup key={g.label} className="px-0 py-1">
-            <SidebarGroupLabel className="px-2 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-muted-foreground/70">
+            <SidebarGroupLabel className="px-2 text-[11px] font-semibold text-sidebar-foreground">
               {g.label}
             </SidebarGroupLabel>
             <SidebarGroupContent>
@@ -106,7 +106,7 @@ export function AppSidebar() {
                         asChild
                         isActive={active}
                         tooltip={item.title}
-                        className="h-9 rounded-md px-2.5 text-[13px] font-medium text-sidebar-foreground/80 transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[active=true]:bg-primary/8 data-[active=true]:text-primary data-[active=true]:font-semibold"
+                        className="h-9 rounded-md px-2.5 text-[13px] font-medium text-sidebar-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[active=true]:bg-sidebar-accent data-[active=true]:text-sidebar-accent-foreground data-[active=true]:font-semibold"
                       >
                         <Link
                           to={item.url}
@@ -115,7 +115,7 @@ export function AppSidebar() {
                         >
                           <item.icon
                             className={`h-[17px] w-[17px] shrink-0 ${
-                              active ? "text-primary" : "text-muted-foreground"
+                              active ? "text-sidebar-accent-foreground" : "text-sidebar-foreground"
                             }`}
                             strokeWidth={active ? 2.25 : 1.85}
                           />
